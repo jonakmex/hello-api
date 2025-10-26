@@ -1,0 +1,116 @@
+# ==========================================
+# 🧰 JAVA / GRADLE / INTELLIJ / MACOS
+# ==========================================
+
+### Gradle ###
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/main/**
+!**/src/test/**
+
+# Gradle local properties
+gradle-app.setting
+gradle.properties
+.gradle/
+build/
+
+# Generated files
+bin/
+out/
+target/
+logs/
+*.log
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# IntelliJ plugin-generated files
+out/
+.idea_modules/
+.idea/**/workspace.xml
+.idea/**/tasks.xml
+.idea/**/dictionaries
+.idea/**/shelf/
+.idea/**/httpRequests/
+.idea/**/dataSources/
+.idea/**/dataSources.local.xml
+.idea/**/usage.statistics.xml
+.idea/**/shelf/
+.idea/**/dynamic.xml
+.idea/**/gradle.xml
+.idea/**/libraries
+.idea/**/jarRepositories.xml
+.idea/**/compiler.xml
+.idea/**/modules.xml
+.idea/**/runConfigurations/
+.idea/**/assetWizardSettings.xml
+
+# IntelliJ Crash Logs
+.idea/**/workspace.xml
+hs_err_pid*
+
+### macOS ###
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+__MACOSX/
+
+# Thumbnails
+._*
+
+# Files that might appear in the root of a volume
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Directories potentially created on remote AFP share
+.AppleDB
+.AppleDesktop
+Network Trash Folder
+Temporary Items
+.apdisk
+
+### Java ###
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+*.zip
+*.tar.gz
+*.rar
+
+# IDE-specific temp files
+*.swp
+*~
+*.tmp
+*.bak
+*.idea_modules
+*.vscode/
+
+# JUnit / Jacoco / Reports
+test-output/
+reports/
+jacoco.exec
+coverage/
+
+# Logs and temp files
+*.log
+*.out
+*.err
+*.tmp
+*.pid
+
+# OS and environment files
+.env
+.env.*
+.vscode/
