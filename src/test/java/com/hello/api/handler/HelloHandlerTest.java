@@ -1,7 +1,9 @@
 package com.hello.api.handler;
 
+import com.hello.api.vm.HelloResponse;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
+import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.reactive.server.WebTestClient;
 import org.springframework.web.reactive.function.server.RouterFunction;
 import org.springframework.web.reactive.function.server.ServerResponse;
@@ -11,17 +13,20 @@ import static org.springframework.web.reactive.function.server.RouterFunctions.r
 
 public class HelloHandlerTest {
     @Test
-    void sayHello_returnsHelloWorld() {
-        HelloHandler handler = new HelloHandler();
+    void sayHello_returnsHelloResponseWithHostTest() {
+        HelloHandler handler = new HelloHandler("test");
+        ReflectionTestUtils.setField(handler, "host", "test");
 
-        // Router mínimo solo para invocar el handler
         RouterFunction<ServerResponse> rf = route(GET("/_test"), handler::sayHello);
         WebTestClient client = WebTestClient.bindToRouterFunction(rf).build();
+
+        HelloResponse expected = new HelloResponse("Hello from [test]");
 
         client.get().uri("/_test")
                 .exchange()
                 .expectStatus().isOk()
-                .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
-                .expectBody(String.class).isEqualTo("Hello World!");
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)
+                .expectBody(HelloResponse.class)
+                .isEqualTo(expected);
     }
 }

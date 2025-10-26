@@ -2,6 +2,7 @@ package com.hello.api.config;
 
 
 import com.hello.api.handler.HelloHandler;
+import com.hello.api.vm.HelloResponse;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -18,7 +19,7 @@ public class RouterTest {
     @BeforeEach
     void setUp() {
         // Arrange: wire the router to the handler
-        HelloHandler handler = new HelloHandler();
+        HelloHandler handler = new HelloHandler("test");
         RouterFunction<ServerResponse> routes = route(GET("/hello"), handler::sayHello);
 
         // Bind a client directly to the RouterFunction (no full Spring context)
@@ -26,12 +27,15 @@ public class RouterTest {
     }
 
     @Test
-    void getHello_returnsHelloWorld() {
+    void getHello_returnsHelloResponseWithHostTest() {
+        HelloResponse expected = new HelloResponse("Hello from [test]");
+
         client.get()
                 .uri("/hello")
                 .exchange()
                 .expectStatus().isOk()
-                .expectHeader().contentTypeCompatibleWith(MediaType.TEXT_PLAIN)
-                .expectBody(String.class).isEqualTo("Hello World!");
+                .expectHeader().contentTypeCompatibleWith(MediaType.APPLICATION_JSON)
+                .expectBody(HelloResponse.class)
+                .isEqualTo(expected);
     }
 }
