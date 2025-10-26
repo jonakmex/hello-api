@@ -1,0 +1,14 @@
+# ignore common build/output/IDE junk (no ** globs)
+build/
+build/*
+target/
+target/*
+*.jar
+*.zip
+*.tgz
+.gradle/
+out/
+.idea/
+.vscode/
+.DS_Store
+.git/
